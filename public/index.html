@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Username to Pixels - Pixl.fi</title>
+  <meta name="description" content="Tee nimimerkistäsi oma pikselikuva tai banneri. Sama nimimerkki antaa aina saman kuvion. Ilmainen, ei kirjautumista.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f3f5">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16161a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pixl.fi">
+  <meta property="og:title" content="Username to Pixels - Pixl.fi">
+  <meta property="og:description" content="Tee nimimerkistäsi oma pikselikuva tai banneri. Sama nimimerkki antaa aina saman kuvion. Ilmainen, ei kirjautumista.">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="canonical" href="https://pixels.pixl.fi/">
+  <meta property="og:url" content="https://pixels.pixl.fi/">
+  <meta property="og:image" content="https://pixels.pixl.fi/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Värikäs pikselikuvio">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","url":"https://pixels.pixl.fi/","image":"https://pixels.pixl.fi/og.png","name":"Username to Pixels - Pixl.fi","description":"Tee nimimerkistäsi oma pikselikuva tai banneri. Sama nimimerkki antaa aina saman kuvion. Ilmainen, ei kirjautumista.","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":["fi","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+  </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="top">
+        <h1 data-i18n="title">Username to Pixels - Pixl.fi</h1>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="fi" aria-pressed="true">FI</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+      <p class="hint" data-i18n="intro">Kirjoita nimimerkkisi ja saat oman pikselikuvion. Sama nimimerkki antaa aina saman kuvion.</p>
+
+    </header>
+
+    <div class="handle">
+      <label for="handle" data-i18n="handle">Nimimerkki</label>
+      <input id="handle" class="mono" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="@nimi@pixl.fi">
+    </div>
+
+    <section class="preview">
+      <canvas id="canvas" width="1080" height="1080" role="img"></canvas>
+    </section>
+
+    <section class="controls">
+      <label for="preset" data-i18n="preset">Esivalinta</label>
+      <select id="preset"></select>
+
+      <div class="row">
+        <div class="field">
+          <label for="w" data-i18n="width">Leveys (px)</label>
+          <input id="w" class="mono" data-step="10" type="number" min="16" max="8000" value="1080" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="h" data-i18n="height">Korkeus (px)</label>
+          <input id="h" class="mono" data-step="10" type="number" min="16" max="8000" value="1080" inputmode="numeric">
+        </div>
+      </div>
+
+      <label for="tile" data-i18n="tile">Pikselin koko (px)</label>
+      <div class="chips" id="chips" role="group"></div>
+      <input id="tile" class="mono" type="number" min="2" max="1000" value="45" inputmode="numeric">
+      <p class="hint mono" id="info"></p>
+
+      <label for="r"><span data-i18n="radius">Kulmien pyöristys</span> <output id="rOut" class="mono">0 %</output></label>
+      <input id="r" type="range" min="0" max="50" step="1" value="0">
+
+      <div class="actions">
+        <button type="button" id="download" class="primary" data-i18n="download">Lataa PNG</button>
+        <button type="button" id="share" data-i18n="share" hidden>Jaa / tallenna</button>
+        <button type="button" id="copy" data-i18n="copy">Kopioi linkki</button>
+      </div>
+    </section>
+  </main>
+  <noscript><p>Tämä työkalu tarvitsee JavaScriptin. / This tool needs JavaScript.</p></noscript>
+  <script type="module" src="app.js?v=11"></script>
+</body>
+</html>
